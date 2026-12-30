@@ -333,20 +333,35 @@
       <tr><th>Time-zone data</th><td>${X(e.engine.tzdbVersion)}</td></tr></tbody></table></details></section>
     <div class="row"><button data-tab="report" class="primary">Read the report</button><button data-tab="start">Correct details</button>
       <button data-act="json">Export chart record (.json)</button></div>`}function ov(){let e=Z.record,t=lu(Z.reports,{...Z.guide,depth:`full`},Z.derived),n=Object.entries(e.placements).map(([e,t])=>`<tr><td>${e}${t.retrograde&&e!==`NorthNode`?` ℞`:``}</td>
-    <td>${X(t.formatted)}${t.sign?``:` (sign uncertain)`}</td><td>${t.house??`—`}</td></tr>`).join(``),r=e.angles?Object.entries(e.angles).map(([e,t])=>`<tr><td>${e}</td><td>${X(t.formatted)}</td><td></td></tr>`).join(``):`<tr><td>Angles</td><td class="muted">left out — birth time unknown</td><td></td></tr>`,i=(e,t)=>{let n=Z.notes[cu(e,t.field)];return!n||!n.fit&&!n.text?.trim()?``:`<p class="book-note"><b>Your own read${n.fit?` (${X(au[n.fit])})`:``}:</b> ${X(n.text||``)}</p>`};return`<div class="book">
-    <section class="book-cover"><h1>${X(e.input.label||`Natal report`)}</h1>
+    <td>${X(t.formatted)}${t.sign?``:` (sign uncertain)`}</td><td>${t.house??`—`}</td></tr>`).join(``),r=e.angles?Object.entries(e.angles).map(([e,t])=>`<tr><td>${e}</td><td>${X(t.formatted)}</td><td></td></tr>`).join(``):`<tr><td>Angles</td><td class="muted">left out — birth time unknown</td><td></td></tr>`,i=(e,t)=>{let n=Z.notes[cu(e,t.field)];return!n||!n.fit&&!n.text?.trim()?``:`<p class="book-note"><b>Your own read${n.fit?` (${X(au[n.fit])})`:``}:</b> ${X(n.text||``)}</p>`},a=[`I`,`II`,`III`,`IV`,`V`,`VI`,`VII`,`VIII`],o=t.map((e,t)=>({rep:e,num:a[t+1]}));return`<div class="book">
+    <section class="book-cover"><p class="book-kicker">Your natal report</p><h1>${X(e.input.label||`Natal report`)}</h1>
       <p>${X(e.input.localDate)} ${X(e.input.localTime||`(time unknown)`)} · ${X(e.input.place.name)}</p>
       <p class="muted">Time ${X(e.input.timeCertainty)} · houses: ${X(e.houses.available?e.houses.system:`unavailable`)}</p>
       <p class="muted">Calculated ${X(new Date().toISOString().slice(0,10))} · ${X(e.engine.name)} ${X(e.engine.version)} · adapter ${X(e.engine.adapterVersion)}</p>
       <p>For reflection and entertainment. These pages are one written interpretation matched to the chart; they describe tendencies, never the future, and your own read is the part that counts.</p>
       ${e.uncertainty.map(e=>`<p class="muted">${X(e)}</p>`).join(``)}</section>
-    <section class="book-chart"><h2>The chart</h2>${sp(e)}
-      <table><thead><tr><th>Point</th><th>Position</th><th>House</th></tr></thead><tbody>${n}${r}</tbody></table>
-      <h3>Aspects</h3><table><tbody>${e.aspects.map(e=>`<tr><td>${e.a}</td><td>${e.type}</td><td>${e.b}</td><td>${e.orb.toFixed(1)}°</td><td class="muted">${e.certainty===`timed`?``:e.certainty}</td></tr>`).join(``)}</tbody></table></section>
-    ${t.map(e=>`<section class="book-theme"><h2>${X(e.title)}</h2><p class="muted">${X(e.intro)}</p>
+    <section class="book-toc"><h2>Table of contents</h2><ol>
+      <li><b>I. The chart</b> — positions, houses and aspects, as any correct tool would calculate them</li>
+      ${o.map(({rep:e,num:t})=>`<li><b>${t}. ${X(e.title)}</b> — ${X(e.sections.map(e=>e.heading).join(` • `))}</li>`).join(``)}
+      <li><b>${a[o.length+1]}. Appendix</b> — the data this report was written from</li></ol>
+      <p class="muted">Every section names the chart placement it is written from, and ends with a question to test it against your own experience. Where your own notes exist, they are printed with the section.</p></section>
+    <section class="book-chart"><h2>Chapter I — The chart</h2>
+      <p class="book-intro">This part is calculation, not opinion. The positions below follow from the birth details alone, and any correct tool gives the same figures. Everything written in the chapters that follow points back to this page.</p>
+      ${sp(e)}
+      <table><thead><tr><th>Point</th><th>Position</th><th>House</th></tr></thead><tbody>${n}${r}</tbody></table></section>
+    ${o.map(({rep:e,num:t})=>`<section class="book-theme"><h2>Chapter ${t} — ${X(e.title)}</h2>
+      <p class="book-intro">${X(e.intro)}</p>
       ${e.sections.map(t=>`<article><h3>${X(t.heading)}${t.uncertain?` · uncertain`:``}</h3>
         <p class="basis">Chart basis: ${X(t.basis)}</p><p>${X(t.body)}</p><p class="prompt">Reflect: ${X(t.prompt)}</p>
         ${i(e.themeId,t)}</article>`).join(``)}</section>`).join(``)}
+    <section class="book-appendix"><h2>Chapter ${a[o.length+1]} — Appendix: astrological data used for this report</h2>
+      <p class="book-intro">Born ${X(e.input.localDate)}${e.input.localTime?` at ${X(e.input.localTime)}`:` (time unknown)`} in ${X(e.input.place.name)}
+        (${e.input.place.lat.toFixed(4)}, ${e.input.place.lon.toFixed(4)}), zone ${X(e.input.zone)}.
+        ${e.time.known?`UTC ${X(e.time.utc)} (offset ${X(h(e.time.utcOffsetMinutes))}).`:`Whole day checked: ${X(e.time.dayRangeUtc.join(` → `))}.`}
+        Zodiac: ${X(e.conventions.zodiac)}. Frame: ${X(e.conventions.coordinateFrame)}. Node: ${X(e.conventions.nodeConvention)}.</p>
+      <h3>Positions</h3><table><thead><tr><th>Point</th><th>Position</th><th>House</th></tr></thead><tbody>${n}${r}</tbody></table>
+      <h3>Aspects (orb in degrees)</h3><table><tbody>${e.aspects.map(e=>`<tr><td>${e.a}</td><td>${e.type}</td><td>${e.b}</td><td>${e.orb.toFixed(1)}°</td><td class="muted">${e.certainty===`timed`?``:e.certainty}</td></tr>`).join(``)}</tbody></table>
+      <p class="muted">Orbs allowed: ${X(Object.entries(e.conventions.aspectOrbs).map(([e,t])=>`${e} ${t}°`).join(`, `))}. Engine: ${X(e.engine.name)} ${X(e.engine.version)} (${X(e.engine.license)}), adapter ${X(e.engine.adapterVersion)}, record schema ${X(e.schemaVersion)}, time-zone data ${X(e.engine.tzdbVersion)}.</p></section>
   </div>`}function sv(){let e=l_.innerHTML;l_.innerHTML=ov();let t=!1,n=()=>{t||(t=!0,window.removeEventListener(`afterprint`,n),l_.innerHTML=e,Q())};window.addEventListener(`afterprint`,n),window.print(),setTimeout(n,1500)}function cv(){return n(Z.record)?`<div class="notice no-print">This chart was calculated by an older version of this app (${X(Z.record.engine.adapterVersion)}; current ${X(t)}). A correction made since then may change its numbers. Your notes are kept. <button class="link" data-act="remake">Recalculate with the current version</button></div>`:``}function lv(e,t){let n=cu(e.themeId,t.field),r=Z.notes[n]||{};return`<article class="card ${t.uncertain?`uncertain`:``}"><h3>${X(t.heading)}</h3>
     <p class="basis">Chart basis: ${X(t.basis)}</p><p class="body">${X(t.body)}</p><p class="prompt">Reflect: ${X(t.prompt)}</p>
     <div class="fit ${r.fit?`answered`:``}"><span class="label">Does this fit you?</span>${Object.entries(au).map(([e,t])=>`<button type="button" data-fit="${e}" data-key="${X(n)}" aria-pressed="${r.fit===e}">${t}</button>`).join(``)}</div>
